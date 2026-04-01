@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Achievers Institute — India's #1 platform for JEE, NEET, Boards & GATE preparation. Expert faculty, live classes, and proven results." />
+  <meta name="keywords" content="JEE coaching, NEET preparation, Class 10 boards, Class 12 boards, GATE exam, online coaching India" />
+  <meta name="author" content="Achievers Institute" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Achievers Institute — Crack JEE | NEET | Boards" />
+  <meta property="og:description" content="India's most trusted exam prep platform. Join 50,000+ students." />
+  <meta property="og:type" content="website" />
+
+  <title>{% block title %}Achievers Institute — Crack JEE | NEET | Boards{% endblock %}</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===========================
+       CSS VARIABLES & RESET
+    =========================== */
+    :root {
+      --ink:         #0a0a14;
+      --cream:       #faf8f3;
+      --white:       #ffffff;
+      --gold:        #e8b84b;
+      --gold-light:  #f5d68a;
+      --violet:      #4f2de0;
+      --violet-dark: #2d14a0;
+      --violet-soft: rgba(79, 45, 224, 0.08);
+      --rose:        #e84393;
+      --muted:       #6b6883;
+      --border:      rgba(79, 45, 224, 0.12);
+
+      --nav-height:  72px;
+      --radius-lg:   22px;
+      --radius-md:   14px;
+      --radius-pill: 50px;
+
+      --shadow-sm: 0 2px 10px rgba(0,0,0,0.06);
+      --shadow-md: 0 8px 30px rgba(79,45,224,0.12);
+      --shadow-lg: 0 20px 60px rgba(79,45,224,0.18);
+
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; }
+    button { cursor: pointer; font-family: 'DM Sans', sans-serif; }
+
+    /* ===========================
+       SCROLLBAR
+    =========================== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(var(--violet), var(--rose));
+      border-radius: 10px;
+    }
+
+    /* ===========================
+       NAVBAR
+    =========================== */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-height);
+      z-index: 1000;
+      transition: background var(--transition), box-shadow var(--transition), backdrop-filter var(--transition);
+    }
+
+    .navbar.scrolled {
+      background: rgba(250, 248, 243, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 1px 0 var(--border), var(--shadow-sm);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 5%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    /* Logo */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--violet), #7c3aed);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 14px rgba(79,45,224,0.35);
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo-text .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.3px;
+    }
+
+    .logo-text .tagline {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--violet);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    /* Nav Links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .nav-links a, .nav-dropdown-trigger {
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color var(--transition), background var(--transition);
+      position: relative;
+      white-space: nowrap;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-links a:hover,
+    .nav-dropdown-trigger:hover {
+      color: var(--violet);
+      background: var(--violet-soft);
+    }
+
+    .nav-links a.active {
+      color: var(--violet);
+      background: var(--violet-soft);
+      font-weight: 600;
+    }
+
+    /* Dropdown */
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12), 0 0 0 1px var(--border);
+      min-width: 220px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition), transform var(--transition);
+      z-index: 100;
+    }
+
+    .nav-dropdown:hover .dropdown-menu,
+    .nav-dropdown:focus-within .dropdown-menu {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .dropdown-menu a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--ink);
+      font-weight: 500;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .dropdown-menu a:hover {
+      background: var(--violet-soft);
+      color: var(--violet);
+    }
+
+    .dropdown-menu a .d-icon {
+      width: 32px; height: 32px;
+      background: var(--violet-soft);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .dropdown-menu a .d-info { display: flex; flex-direction: column; }
+    .dropdown-menu a .d-title { font-size: 14px; font-weight: 600; }
+    .dropdown-menu a .d-sub { font-size: 11px; color: var(--muted); font-weight: 400; }
+
+    /* Nav CTA */
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-nav-ghost {
+      padding: 9px 20px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      background: transparent;
+      transition: all var(--transition);
+    }
+
+    .btn-nav-ghost:hover {
+      border-color: var(--violet);
+      color: var(--violet);
+      background: var(--violet-soft);
+    }
+
+    .btn-nav-primary {
+      padding: 9px 22px;
+      background: linear-gradient(135deg, var(--violet), #7c3aed);
+      color: white;
+      border: none;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 16px rgba(79,45,224,0.3);
+    }
+
+    .btn-nav-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(79,45,224,0.4);
+    }
+
+    /* Free badge on button */
+    .btn-nav-primary .free-badge {
+      font-size: 10px;
+      background: var(--gold);
+      color: var(--ink);
+      padding: 1px 6px;
+      border-radius: 50px;
+      font-weight: 700;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      padding: 6px;
+      cursor: pointer;
+      z-index: 1100;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--white);
+      z-index: 999;
+      padding: calc(var(--nav-height) + 20px) 6% 40px;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .mobile-drawer a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .mobile-drawer a:hover, .mobile-drawer a.active {
+      background: var(--violet-soft);
+      color: var(--violet);
+    }
+
+    .mobile-drawer .drawer-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 10px 0;
+    }
+
+    .mobile-drawer .drawer-cta {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mobile-drawer .drawer-cta button {
+      width: 100%;
+      padding: 14px;
+      border-radius: var(--radius-pill);
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+    }
+
+    .drawer-btn-ghost {
+      background: transparent;
+      border: 1.5px solid var(--border) !important;
+      color: var(--ink);
+    }
+
+    .drawer-btn-primary {
+      background: linear-gradient(135deg, var(--violet), #7c3aed);
+      color: white;
+      box-shadow: 0 6px 20px rgba(79,45,224,0.3);
+    }
+
+    /* Announcement Bar */
+    .announcement-bar {
+      background: linear-gradient(90deg, var(--violet), #7c3aed, var(--rose));
+      color: white;
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      position: relative;
+      z-index: 1001;
+    }
+
+    .announcement-bar a {
+      color: var(--gold-light);
+      font-weight: 700;
+      text-decoration: underline;
+      margin-left: 6px;
+    }
+
+    .announcement-bar .close-bar {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .announcement-bar .close-bar:hover {
+      background: rgba(255,255,255,0.35);
+    }
+
+    /* ===========================
+       MAIN CONTENT
+    =========================== */
+    main {
+      padding-top: var(--nav-height);
+    }
+
+    /* ===========================
+       TOAST NOTIFICATION
+    =========================== */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast {
+      background: var(--ink);
+      color: white;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: toastIn 0.4s ease forwards;
+      max-width: 320px;
+    }
+
+    .toast.success { border-left: 4px solid #22c55e; }
+    .toast.error   { border-left: 4px solid var(--rose); }
+    .toast.info    { border-left: 4px solid var(--violet); }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ===========================
+       BACK TO TOP
+    =========================== */
+    .back-to-top {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--violet), #7c3aed);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(79,45,224,0.35);
+      cursor: pointer;
+      z-index: 500;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(79,45,224,0.45);
+    }
+
+    /* ===========================
+       WHATSAPP FLOAT BUTTON
+    =========================== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 52px; height: 52px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+      cursor: pointer;
+      z-index: 500;
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-decoration: none;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1) translateY(-3px);
+      box-shadow: 0 12px 32px rgba(37,211,102,0.5);
+    }
+
+    .whatsapp-float .wa-pulse {
+      position: absolute;
+      inset: -4px;
+      border: 2px solid #25d366;
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+      opacity: 0;
+    }
+
+    @keyframes pulse {
+      0%   { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+
+    /* ===========================
+       PAGE LOADER
+    =========================== */
+    .page-loader {
+      position: fixed;
+      inset: 0;
+      background: var(--cream);
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    .page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .loader-logo span { color: var(--violet); }
+
+    .loader-bar {
+      width: 200px;
+      height: 3px;
+      background: rgba(79,45,224,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .loader-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--violet), var(--rose));
+      border-radius: 10px;
+      animation: loadFill 1.2s ease forwards;
+    }
+
+    @keyframes loadFill {
+      from { width: 0%; }
+      to   { width: 100%; }
+    }
+
+    /* ===========================
+       MESSAGES (Django)
+    =========================== */
+    .messages-container {
+      position: fixed;
+      top: calc(var(--nav-height) + 12px);
+      right: 16px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 360px;
+    }
+
+    .alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      animation: toastIn 0.4s ease forwards;
+      position: relative;
+    }
+
+    .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+    .alert-body { flex: 1; line-height: 1.5; }
+    .alert-close {
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      opacity: 0.5;
+      transition: opacity 0.2s;
+      padding: 0;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .alert-close:hover { opacity: 1; }
+
+    .alert-success { background: #f0fdf4; color: #166534; border-left: 4px solid #22c55e; }
+    .alert-error   { background: #fff1f2; color: #9f1239; border-left: 4px solid var(--rose); }
+    .alert-warning { background: #fffbea; color: #92400e; border-left: 4px solid var(--gold); }
+    .alert-info    { background: #eff6ff; color: #1e40af; border-left: 4px solid #3b82f6; }
+
+    /* ===========================
+       UTILITY CLASSES
+    =========================== */
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 5%; }
+    .text-center { text-align: center; }
+    .mt-auto { margin-top: auto; }
+
+    /* ===========================
+       RESPONSIVE
+    =========================== */
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .mobile-drawer { display: flex; }
+    }
+
+    @media (max-width: 480px) {
+      :root { --nav-height: 64px; }
+      .announcement-bar { font-size: 12px; padding: 8px 40px 8px 16px; }
+    }
+  </style>
+
+  {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+
+  <!-- ===== PAGE LOADER ===== -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-logo">🏆 <span>Achievers</span></div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <!-- ===== ANNOUNCEMENT BAR ===== -->
+  <div class="announcement-bar" id="announcementBar">
+    🎉 JEE 2025 Batch starting soon — Early bird discount 40% OFF!
+    <a href="#">Enroll Now →</a>
+    <button class="close-bar" onclick="document.getElementById('announcementBar').style.display='none'">✕</button>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+
+      <!-- Logo -->
+      <a href="/" class="nav-logo">
+        <div class="logo-icon">🏆</div>
+        <div class="logo-text">
+          <span class="name">Achievers</span>
+          <span class="tagline">Institute</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="nav-links">
+        <li><a href="/" class="{% block nav_home %}{% endblock %}">Home</a></li>
+
+        <!-- Courses Dropdown -->
+        <li class="nav-dropdown">
+          <button class="nav-dropdown-trigger">
+            Courses <span style="font-size:10px;">▾</span>
+          </button>
+          <div class="dropdown-menu">
+            <a href="/courses/jee/">
+              <div class="d-icon">⚛️</div>
+              <div class="d-info">
+                <span class="d-title">JEE Main & Advanced</span>
+                <span class="d-sub">Complete PCM Course</span>
+              </div>
+            </a>
+            <a href="/courses/neet/">
+              <div class="d-icon">🧬</div>
+              <div class="d-info">
+                <span class="d-title">NEET UG</span>
+                <span class="d-sub">Biology + PCB Bundle</span>
+              </div>
+            </a>
+            <a href="/courses/class10/">
+              <div class="d-icon">📚</div>
+              <div class="d-info">
+                <span class="d-title">Class 10 Boards</span>
+                <span class="d-sub">CBSE / ICSE All Subjects</span>
+              </div>
+            </a>
+            <a href="/courses/class12/">
+              <div class="d-icon">🎓</div>
+              <div class="d-info">
+                <span class="d-title">Class 12 Boards</span>
+                <span class="d-sub">Boards + Entrance Combo</span>
+              </div>
+            </a>
+            <a href="/courses/gate/">
+              <div class="d-icon">🔬</div>
+              <div class="d-info">
+                <span class="d-title">GATE Engineering</span>
+                <span class="d-sub">CS / EC / ME Streams</span>
+              </div>
+            </a>
+          </div>
+        </li>
+
+        <li><a href="/results/" class="{% block nav_results %}{% endblock %}">Results</a></li>
+        <li><a href="/faculty/" class="{% block nav_faculty %}{% endblock %}">Faculty</a></li>
+        <li><a href="/blog/" class="{% block nav_blog %}{% endblock %}">Blog</a></li>
+        <li><a href="/contact/" class="{% block nav_contact %}{% endblock %}">Contact</a></li>
+      </ul>
+
+      <!-- Desktop CTA -->
+      <div class="nav-cta">
+        <a href="/accounts/login/" ><button class="btn-nav-ghost">Login</button></a>
+        <a href="/register/"><button class="btn-nav-primary">Start Learning <span class="free-badge">FREE</span></button></a>
+      </div>
+
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </nav>
+
+  <!-- ===== MOBILE DRAWER ===== -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="/">🏠 Home</a>
+    <a href="/courses/jee/">⚛️ JEE Main & Advanced</a>
+    <a href="/courses/neet/">🧬 NEET UG</a>
+    <a href="/courses/class10/">📚 Class 10 Boards</a>
+    <a href="/courses/class12/">🎓 Class 12 Boards</a>
+    <a href="/courses/gate/">🔬 GATE Engineering</a>
+    <div class="drawer-divider"></div>
+    <a href="/results/">🏅 Results</a>
+    <a href="/faculty/">👨‍🏫 Faculty</a>
+    <a href="/blog/">📝 Blog</a>
+    <a href="/contact/">📞 Contact</a>
+    <div class="drawer-cta">
+      <a href="/accounts/login/" ><button class="drawer-btn-ghost">Login</button></a>
+      <a href="/register/"><button class="drawer-btn-primary">🚀 Start Learning FREE</button></a>
+    </div>
+  </div>
+
+  <!-- ===== DJANGO MESSAGES ===== -->
+  {% if messages %}
+  <div class="messages-container">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}" id="alert-{{ forloop.counter }}">
+      <span class="alert-icon">
+        {% if message.tags == 'success' %}✅
+        {% elif message.tags == 'error' %}❌
+        {% elif message.tags == 'warning' %}⚠️
+        {% else %}ℹ️{% endif %}
+      </span>
+      <div class="alert-body">{{ message }}</div>
+      <button class="alert-close" onclick="this.parentElement.remove()">✕</button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+  <!-- ===== WHATSAPP FLOAT ===== -->
+  <a href="https://wa.me/919876543210?text=Hello%2C%20I%20want%20to%20know%20more%20about%20your%20courses!" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+    <div class="wa-pulse"></div>
+    💬
+  </a>
+
+  <!-- ===== TOAST CONTAINER ===== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    // ---- Page Loader ----
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('pageLoader').classList.add('hidden');
+      }, 1300);
+    });
+
+    // ---- Navbar Scroll Effect ----
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // ---- Back to Top ----
+    const btt = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      btt.classList.toggle('visible', window.scrollY > 400);
+    }, { passive: true });
+
+    // ---- Hamburger / Mobile Drawer ----
+    const hamburger = document.getElementById('hamburger');
+    const drawer    = document.getElementById('mobileDrawer');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = drawer.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    // Close drawer on link click
+    drawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        drawer.classList.remove('open');
+        hamburger.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // ---- Auto-dismiss Django messages ----
+    document.querySelectorAll('.alert').forEach(alert => {
+      setTimeout(() => {
+        alert.style.opacity = '0';
+        alert.style.transform = 'translateX(40px)';
+        alert.style.transition = '0.4s ease';
+        setTimeout(() => alert.remove(), 400);
+      }, 5000);
+    });
+
+    // ---- Toast Utility (callable from anywhere) ----
+    window.showToast = function(msg, type = 'info') {
+      const icons = { success: '✅', error: '❌', info: 'ℹ️', warning: '⚠️' };
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.innerHTML = `<span>${icons[type] || 'ℹ️'}</span> ${msg}`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(40px)';
+        toast.style.transition = '0.4s ease';
+        setTimeout(() => toast.remove(), 400);
+      }, 4000);
+    };
+
+    // ---- Scroll Reveal (lightweight) ----
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.course-card, .testi-card, .why-item, .stat-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(28px)';
+      el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+      revealObserver.observe(el);
+    });
+  </script>
+
+  {% block extra_js %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+{% extends 'dashboard_base.html' %}
+
+{% block sidebar %}
+<a href="#">🏠 Dashboard</a>
+<a href="#">📚 My Courses</a>
+<a href="#">➕ Add Course</a>
+<a href="#">📝 Assignments</a>
+<a href="#">🎥 Live Classes</a>
+<a href="#">👨‍🎓 Students</a>
+<a href="#">⚙ Settings</a>
+{% endblock %}
+
+{% block content %}
+
+<h2>Faculty Dashboard</h2>
+
+<div class="cards">
+    <div class="card">
+        <h3>Total Courses</h3>
+        <p>3 Courses</p>
+    </div>
+
+    <div class="card">
+        <h3>Students</h3>
+        <p>120 Enrolled</p>
+    </div>
+
+    <div class="card">
+        <h3>Assignments</h3>
+        <p>10 Uploaded</p>
+    </div>
+
+    <div class="card">
+        <h3>Live Classes</h3>
+        <p>2 Today</p>
+    </div>
+</div>
+
+{% endblock %}

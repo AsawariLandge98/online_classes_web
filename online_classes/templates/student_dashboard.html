@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block sidebar %}
+<a href="#">🏠 Dashboard</a>
+<a href="#">📚 My Courses</a>
+<a href="#">📝 Assignments</a>
+<a href="#">🎥 Live Classes</a>
+<a href="#">💳 Payments</a>
+<a href="#">⚙ Settings</a>
+{% endblock %}
+
+{% block content %}
+
+<h2>Student Dashboard</h2>
+
+<div class="cards">
+    <div class="card">
+        <h3>My Courses</h3>
+        <p>5 Active Courses</p>
+    </div>
+
+    <div class="card">
+        <h3>Assignments</h3>
+        <p>2 Pending</p>
+    </div>
+
+    <div class="card">
+        <h3>Live Classes</h3>
+        <p>Today at 6 PM</p>
+    </div>
+
+    <div class="card">
+        <h3>Payments</h3>
+        <p>All Paid</p>
+    </div>
+</div>
+
+{% endblock %}

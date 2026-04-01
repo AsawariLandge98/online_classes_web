@@ -1,0 +1,1072 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}Student Dashboard — Achievers Institute{% endblock %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Student Dashboard — Achievers Institute</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --sidebar-w: 260px;
+  --sidebar-collapsed: 72px;
+  --ink: #0d0d1a;
+  --cream: #f7f5f0;
+  --white: #ffffff;
+  --violet: #4f2de0;
+  --violet-dark: #3318c0;
+  --violet-soft: rgba(79,45,224,0.09);
+  --violet-mid: rgba(79,45,224,0.18);
+  --gold: #e8b84b;
+  --rose: #e84393;
+  --green: #10b981;
+  --blue: #3b82f6;
+  --orange: #f97316;
+  --muted: #7a7a99;
+  --border: rgba(0,0,0,0.07);
+  --shadow: 0 4px 24px rgba(79,45,224,0.10);
+  --radius: 18px;
+  --radius-sm: 12px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);display:flex;min-height:100vh;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button{cursor:pointer;font-family:'DM Sans',sans-serif;border:none;}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: var(--sidebar-w);
+  min-height: 100vh;
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  z-index: 200;
+  transition: width 0.3s cubic-bezier(.4,0,.2,1);
+  overflow: hidden;
+}
+
+.sidebar.collapsed { width: var(--sidebar-collapsed); }
+
+/* Sidebar Brand */
+.sb-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 18px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  flex-shrink: 0;
+}
+
+.sb-logo {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg,var(--violet),#9b5cf6);
+  border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(79,45,224,0.4);
+}
+
+.sb-brand-text { overflow: hidden; white-space: nowrap; }
+.sb-brand-text .brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; font-weight: 800;
+  color: white; display: block; line-height: 1.2;
+}
+.sb-brand-text .brand-tag {
+  font-size: 10px; font-weight: 600;
+  color: var(--gold); letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* Sidebar Toggle */
+.sb-toggle {
+  position: absolute;
+  top: 24px; right: -14px;
+  width: 28px; height: 28px;
+  background: var(--violet);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 12px;
+  box-shadow: 0 4px 12px rgba(79,45,224,0.4);
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.3s;
+}
+.sidebar.collapsed .sb-toggle { transform: rotate(180deg); }
+
+/* User Profile Card in Sidebar */
+.sb-user {
+  margin: 16px 12px;
+  background: rgba(255,255,255,0.05);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgba(255,255,255,0.07);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.sb-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--violet), var(--rose));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 700; color: white;
+  flex-shrink: 0;
+  border: 2px solid rgba(255,255,255,0.15);
+}
+
+.sb-user-info { overflow: hidden; }
+.sb-user-info .u-name {
+  font-size: 14px; font-weight: 600;
+  color: white; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.sb-user-info .u-role {
+  font-size: 11px; color: var(--gold);
+  font-weight: 500; margin-top: 1px;
+}
+
+/* Sidebar Nav */
+.sb-nav {
+  flex: 1;
+  padding: 8px 10px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sb-nav::-webkit-scrollbar { width: 3px; }
+.sb-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+
+.sb-section-label {
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.8px;
+  color: rgba(255,255,255,0.25);
+  padding: 16px 10px 8px;
+  white-space: nowrap; overflow: hidden;
+}
+
+.sb-item {
+  display: flex; align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  color: rgba(255,255,255,0.55);
+  font-size: 14px; font-weight: 500;
+  transition: all 0.2s;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  position: relative;
+  cursor: pointer;
+}
+
+.sb-item:hover {
+  background: rgba(255,255,255,0.07);
+  color: white;
+}
+
+.sb-item.active {
+  background: linear-gradient(135deg, var(--violet), #7c3aed);
+  color: white;
+  box-shadow: 0 4px 16px rgba(79,45,224,0.35);
+}
+
+.sb-item .sb-icon {
+  width: 20px; height: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+
+.sb-item .sb-badge {
+  margin-left: auto;
+  background: var(--rose);
+  color: white;
+  font-size: 10px; font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 50px;
+  flex-shrink: 0;
+}
+
+.sb-item .sb-label { overflow: hidden; text-overflow: ellipsis; }
+
+/* Tooltip for collapsed sidebar */
+.sidebar.collapsed .sb-item:hover::after {
+  content: attr(data-label);
+  position: absolute;
+  left: calc(var(--sidebar-collapsed) - 2px);
+  top: 50%; transform: translateY(-50%);
+  background: var(--ink);
+  color: white;
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.1);
+  z-index: 999;
+}
+
+/* Sidebar Footer */
+.sb-footer {
+  padding: 14px 10px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  flex-shrink: 0;
+}
+
+.sb-item.logout { color: rgba(232,67,147,0.7); }
+.sb-item.logout:hover { background: rgba(232,67,147,0.1); color: var(--rose); }
+
+/* ===== MAIN LAYOUT ===== */
+.main-wrap {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left 0.3s cubic-bezier(.4,0,.2,1);
+}
+.main-wrap.collapsed { margin-left: var(--sidebar-collapsed); }
+
+/* ===== TOPBAR ===== */
+.topbar {
+  background: var(--white);
+  height: 68px;
+  display: flex; align-items: center;
+  padding: 0 28px;
+  justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 0 var(--border);
+}
+
+.topbar-left h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 800;
+  color: var(--ink);
+}
+.topbar-left p { font-size: 13px; color: var(--muted); margin-top: 1px; }
+
+.topbar-right { display: flex; align-items: center; gap: 14px; }
+
+.topbar-search {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--cream);
+  border-radius: 50px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--border);
+  transition: border-color 0.2s;
+}
+.topbar-search:focus-within { border-color: var(--violet); }
+.topbar-search input {
+  background: none; border: none; outline: none;
+  font-size: 13px; color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  width: 180px;
+}
+.topbar-search span { color: var(--muted); font-size: 15px; }
+
+.topbar-icon-btn {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; cursor: pointer;
+  transition: all 0.2s; position: relative;
+}
+.topbar-icon-btn:hover { background: var(--violet-soft); border-color: var(--violet); }
+
+.notif-dot {
+  position: absolute; top: 7px; right: 8px;
+  width: 8px; height: 8px;
+  background: var(--rose); border-radius: 50%;
+  border: 2px solid white;
+}
+
+.topbar-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--violet), var(--rose));
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 700; font-size: 16px;
+  cursor: pointer; border: 2px solid var(--violet-mid);
+}
+
+/* ===== CONTENT AREA ===== */
+.content {
+  padding: 28px;
+  flex: 1;
+}
+
+/* ===== WELCOME BANNER ===== */
+.welcome-banner {
+  background: linear-gradient(135deg, var(--ink) 0%, #1e0a5c 50%, #0d0d1a 100%);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome-banner::before {
+  content: '';
+  position: absolute; top: -60px; right: -60px;
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(79,45,224,0.35) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.welcome-banner::after {
+  content: '';
+  position: absolute; bottom: -40px; left: 30%;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(232,67,147,0.2) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.wb-text { position: relative; z-index: 1; }
+.wb-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 800;
+  color: white; margin-bottom: 8px;
+}
+.wb-text p { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+.wb-streak {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 16px;
+}
+
+.streak-card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-sm);
+  padding: 16px 22px;
+  text-align: center;
+}
+.streak-card .s-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px; font-weight: 900;
+  color: var(--gold); line-height: 1;
+}
+.streak-card .s-label {
+  font-size: 11px; color: rgba(255,255,255,0.5);
+  margin-top: 4px; font-weight: 500;
+}
+
+/* ===== STATS GRID ===== */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 22px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; gap: 16px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
+.stat-icon-wrap {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; flex-shrink: 0;
+}
+
+.stat-card:nth-child(1) .stat-icon-wrap { background: rgba(79,45,224,0.1); }
+.stat-card:nth-child(2) .stat-icon-wrap { background: rgba(16,185,129,0.1); }
+.stat-card:nth-child(3) .stat-icon-wrap { background: rgba(232,180,75,0.12); }
+.stat-card:nth-child(4) .stat-icon-wrap { background: rgba(232,67,147,0.1); }
+
+.stat-info .s-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 800;
+  color: var(--ink); line-height: 1;
+}
+.stat-info .s-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.stat-info .s-change {
+  font-size: 11px; font-weight: 600;
+  margin-top: 6px; display: inline-flex; align-items: center; gap: 3px;
+}
+.s-change.up { color: var(--green); }
+.s-change.down { color: var(--rose); }
+
+/* ===== MAIN GRID ===== */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 22px;
+  margin-bottom: 28px;
+}
+
+/* ===== SECTION CARD ===== */
+.sec-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.sec-card-head {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sec-card-head h3 {
+  font-size: 16px; font-weight: 700; color: var(--ink);
+}
+
+.view-all {
+  font-size: 13px; color: var(--violet);
+  font-weight: 600; cursor: pointer;
+  background: none; border: none;
+}
+.view-all:hover { text-decoration: underline; }
+
+/* Course Progress Items */
+.course-list { padding: 6px 0; }
+
+.course-item {
+  display: flex; align-items: center;
+  gap: 14px;
+  padding: 14px 24px;
+  transition: background 0.15s;
+  cursor: pointer;
+}
+.course-item:hover { background: var(--cream); }
+
+.ci-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+
+.ci-info { flex: 1; min-width: 0; }
+.ci-info .ci-name {
+  font-size: 14px; font-weight: 600;
+  color: var(--ink); white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.ci-info .ci-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+.ci-progress { min-width: 90px; }
+.progress-bar-wrap {
+  height: 6px;
+  background: var(--cream);
+  border-radius: 50px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 50px;
+  background: linear-gradient(90deg, var(--violet), #9b5cf6);
+}
+.progress-bar-fill.green { background: linear-gradient(90deg, var(--green), #6ee7b7); }
+.progress-bar-fill.gold  { background: linear-gradient(90deg, var(--gold), #fde68a); }
+
+.ci-pct { font-size: 12px; font-weight: 700; color: var(--violet); text-align: right; }
+
+/* Upcoming Classes */
+.class-list { padding: 6px 0; }
+
+.class-item {
+  display: flex; align-items: center;
+  gap: 14px;
+  padding: 14px 24px;
+  transition: background 0.15s;
+  border-bottom: 1px solid var(--border);
+}
+.class-item:last-child { border-bottom: none; }
+.class-item:hover { background: var(--cream); }
+
+.class-time {
+  min-width: 64px; text-align: center;
+  flex-shrink: 0;
+}
+.class-time .ct-time { font-size: 14px; font-weight: 700; color: var(--ink); }
+.class-time .ct-date { font-size: 11px; color: var(--muted); }
+
+.class-divider { width: 1px; height: 36px; background: var(--border); flex-shrink: 0; }
+
+.class-info { flex: 1; min-width: 0; }
+.class-info .cl-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+.class-info .cl-teacher { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+.class-tag {
+  padding: 4px 12px; border-radius: 50px;
+  font-size: 11px; font-weight: 600; flex-shrink: 0;
+}
+.class-tag.live { background: rgba(232,67,147,0.1); color: var(--rose); }
+.class-tag.soon { background: rgba(79,45,224,0.1); color: var(--violet); }
+.class-tag.done { background: rgba(16,185,129,0.1); color: var(--green); }
+
+/* ===== BOTTOM GRID ===== */
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 22px;
+}
+
+/* Test Score items */
+.test-list { padding: 4px 0; }
+.test-item {
+  display: flex; align-items: center;
+  gap: 14px; padding: 13px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.test-item:last-child { border-bottom: none; }
+.test-item:hover { background: var(--cream); }
+
+.test-item .ti-exam { font-size: 13px; font-weight: 600; color: var(--ink); flex: 1; }
+.test-item .ti-date { font-size: 11px; color: var(--muted); }
+.test-score-pill {
+  padding: 4px 12px; border-radius: 50px;
+  font-size: 12px; font-weight: 700;
+}
+.score-high { background: rgba(16,185,129,0.12); color: var(--green); }
+.score-mid  { background: rgba(232,180,75,0.12); color: #b45309; }
+.score-low  { background: rgba(232,67,147,0.12); color: var(--rose); }
+
+/* Achievement badges */
+.badges-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; padding: 16px 24px;
+}
+
+.badge-item {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 8px;
+  background: var(--cream);
+  border-radius: 14px; padding: 16px 12px;
+  border: 1px solid var(--border);
+  text-align: center;
+  transition: 0.2s;
+}
+.badge-item:hover { background: var(--violet-soft); border-color: var(--violet); }
+.badge-item .b-icon { font-size: 28px; }
+.badge-item .b-name { font-size: 12px; font-weight: 600; color: var(--ink); }
+.badge-item .b-date { font-size: 10px; color: var(--muted); }
+
+/* Quick actions */
+.quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 16px 24px; }
+
+.qa-btn {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 8px;
+  background: var(--cream);
+  border-radius: 14px; padding: 18px 12px;
+  border: 1.5px solid var(--border);
+  transition: 0.2s; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  text-align: center;
+}
+.qa-btn:hover { background: var(--violet-soft); border-color: var(--violet); }
+.qa-btn .qa-icon { font-size: 26px; }
+.qa-btn .qa-label { font-size: 12px; font-weight: 600; color: var(--ink); }
+
+/* ===== MOBILE OVERLAY ===== */
+.sidebar-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 150;
+}
+
+/* ===== HAMBURGER (MOBILE) ===== */
+.mob-toggle {
+  display: none;
+  width: 40px; height: 40px;
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  align-items: center; justify-content: center;
+  font-size: 20px; cursor: pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1200px) {
+  .stats-row { grid-template-columns: repeat(2,1fr); }
+  .bottom-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media(max-width:900px) {
+  .main-grid { grid-template-columns: 1fr; }
+  .bottom-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width:768px) {
+  .sidebar {
+    width: var(--sidebar-w) !important;
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+  }
+  .sidebar.mob-open { transform: translateX(0); }
+  .sidebar-overlay { display: block; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .sidebar-overlay.show { opacity: 1; pointer-events: all; }
+  .main-wrap { margin-left: 0 !important; }
+  .mob-toggle { display: flex; }
+  .topbar { padding: 0 16px; }
+  .topbar-search { display: none; }
+  .content { padding: 16px; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  .welcome-banner { flex-direction: column; gap: 20px; text-align: center; }
+  .wb-streak { justify-content: center; }
+}
+
+@media(max-width:500px) {
+  .stats-row { grid-template-columns: 1fr; }
+}
+</style>
+
+<div class="sidebar-overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-toggle" onclick="toggleSidebar()">◀</div>
+
+  <!-- Brand -->
+  <div class="sb-brand">
+    <div class="sb-logo">🏆</div>
+    <div class="sb-brand-text">
+      <span class="brand-name">Achievers</span>
+      <span class="brand-tag">Institute</span>
+    </div>
+  </div>
+
+  <!-- User -->
+  <div class="sb-user">
+    <div class="sb-avatar">R</div>
+    <div class="sb-user-info">
+      <div class="u-name">Rahul Verma</div>
+      <div class="u-role">⭐ JEE Aspirant</div>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="sb-nav">
+    <div class="sb-section-label">Main Menu</div>
+
+    <a class="sb-item active" href="#" data-label="Dashboard">
+      <div class="sb-icon">🏠</div>
+      <span class="sb-label">Dashboard</span>
+    </a>
+
+    <a class="sb-item" href="#" data-label="My Courses">
+      <div class="sb-icon">📚</div>
+      <span class="sb-label">My Courses</span>
+    </a>
+
+    <a class="sb-item" href="#" data-label="Live Classes">
+      <div class="sb-icon">🔴</div>
+      <span class="sb-label">Live Classes</span>
+      <span class="sb-badge">2</span>
+    </a>
+
+    <a class="sb-item" href="#" data-label="Test Series">
+      <div class="sb-icon">📝</div>
+      <span class="sb-label">Test Series</span>
+    </a>
+
+    <a class="sb-item" href="#" data-label="Study Material">
+      <div class="sb-icon">📂</div>
+      <span class="sb-label">Study Material</span>
+    </a>
+
+    <a class="sb-item" href="#" data-label="Practice">
+      <div class="sb-icon">⚡</div>
+      <span class="sb-label">Practice MCQs</span>
+    </a>
+
+    <div class="sb-section-label">Progress</div>
+
+    <a class="sb-item" href="#" data-label="My Results">
+      <div class="sb-icon">📊</div>
+      <span class="sb-label">My Results</span>
+    </a>
+
+    <a class="sb-item" href="#" data-label="Leaderboard">
+      <div class="sb-icon">🏅</div>
+      <span class="sb-label">Leaderboard</span>
+    </a>
+
+    <a class="sb-item" href="#" data-label="Achievements">
+      <div class="sb-icon">🎖️</div>
+      <span class="sb-label">Achievements</span>
+      <span class="sb-badge" style="background:var(--gold);color:var(--ink);">3</span>
+    </a>
+
+    <div class="sb-section-label">Support</div>
+
+    <a class="sb-item" href="#" data-label="Ask a Doubt">
+      <div class="sb-icon">💬</div>
+      <span class="sb-label">Ask a Doubt</span>
+    </a>
+
+    <a class="sb-item" href="#" data-label="Notices">
+      <div class="sb-icon">🔔</div>
+      <span class="sb-label">Notices</span>
+      <span class="sb-badge">5</span>
+    </a>
+
+    <a class="sb-item" href="#" data-label="Settings">
+      <div class="sb-icon">⚙️</div>
+      <span class="sb-label">Settings</span>
+    </a>
+  </nav>
+
+  <!-- Logout -->
+  <div class="sb-footer">
+    <a class="sb-item logout" href="/logout/" data-label="Logout">
+      <div class="sb-icon">🚪</div>
+      <span class="sb-label">Logout</span>
+    </a>
+  </div>
+</aside>
+
+<!-- ===== MAIN WRAP ===== -->
+<div class="main-wrap" id="mainWrap">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button class="mob-toggle" onclick="openSidebar()">☰</button>
+      <div class="topbar-left">
+        <h1>Student Dashboard</h1>
+        <p>Tuesday, 31 March 2026</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-search">
+        <span>🔍</span>
+        <input type="text" placeholder="Search courses, topics..."/>
+      </div>
+      <div class="topbar-icon-btn">
+        🔔
+        <div class="notif-dot"></div>
+      </div>
+      <div class="topbar-icon-btn">📅</div>
+      <div class="topbar-avatar">R</div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- Welcome Banner -->
+    <div class="welcome-banner">
+      <div class="wb-text">
+        <h2>Welcome back, Rahul! 👋</h2>
+        <p>You're on a roll! 12 days study streak — keep it up!<br>
+        JEE Advanced is in <strong style="color:var(--gold);">87 days</strong>. You can do this. 💪</p>
+      </div>
+      <div class="wb-streak">
+        <div class="streak-card">
+          <div class="s-num">🔥 12</div>
+          <div class="s-label">Day Streak</div>
+        </div>
+        <div class="streak-card">
+          <div class="s-num">74%</div>
+          <div class="s-label">Syllabus Done</div>
+        </div>
+        <div class="streak-card">
+          <div class="s-num">#34</div>
+          <div class="s-label">Rank Today</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon-wrap">📚</div>
+        <div class="stat-info">
+          <div class="s-val">3</div>
+          <div class="s-label">Active Courses</div>
+          <div class="s-change up">↑ 1 this month</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrap">✅</div>
+        <div class="stat-info">
+          <div class="s-val">142</div>
+          <div class="s-label">Lectures Completed</div>
+          <div class="s-change up">↑ 8 this week</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrap">🏆</div>
+        <div class="stat-info">
+          <div class="s-val">87%</div>
+          <div class="s-label">Avg Test Score</div>
+          <div class="s-change up">↑ 4% vs last week</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrap">⏱️</div>
+        <div class="stat-info">
+          <div class="s-val">6.2h</div>
+          <div class="s-label">Today's Study Time</div>
+          <div class="s-change down">↓ 0.3h vs yesterday</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="main-grid">
+
+      <!-- Course Progress -->
+      <div class="sec-card">
+        <div class="sec-card-head">
+          <h3>📚 My Courses — Progress</h3>
+          <button class="view-all">View All →</button>
+        </div>
+        <div class="course-list">
+          <div class="course-item">
+            <div class="ci-icon" style="background:rgba(79,45,224,0.1);">⚛️</div>
+            <div class="ci-info">
+              <div class="ci-name">JEE Physics — Waves & Optics</div>
+              <div class="ci-sub">Dr. Arvind Kumar • 68/112 Lectures</div>
+            </div>
+            <div class="ci-progress">
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:61%"></div></div>
+              <div class="ci-pct">61%</div>
+            </div>
+          </div>
+          <div class="course-item">
+            <div class="ci-icon" style="background:rgba(16,185,129,0.1);">🧪</div>
+            <div class="ci-info">
+              <div class="ci-name">JEE Chemistry — Organic</div>
+              <div class="ci-sub">Prof. Sneha Rao • 45/80 Lectures</div>
+            </div>
+            <div class="ci-progress">
+              <div class="progress-bar-wrap"><div class="progress-bar-fill green" style="width:56%"></div></div>
+              <div class="ci-pct" style="color:var(--green);">56%</div>
+            </div>
+          </div>
+          <div class="course-item">
+            <div class="ci-icon" style="background:rgba(232,180,75,0.12);">📐</div>
+            <div class="ci-info">
+              <div class="ci-name">JEE Mathematics — Calculus</div>
+              <div class="ci-sub">Mr. Rakesh Gupta • 90/120 Lectures</div>
+            </div>
+            <div class="ci-progress">
+              <div class="progress-bar-wrap"><div class="progress-bar-fill gold" style="width:75%"></div></div>
+              <div class="ci-pct" style="color:#b45309;">75%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upcoming Classes -->
+      <div class="sec-card">
+        <div class="sec-card-head">
+          <h3>🔴 Upcoming Classes</h3>
+          <button class="view-all">View All →</button>
+        </div>
+        <div class="class-list">
+          <div class="class-item">
+            <div class="class-time">
+              <div class="ct-time">9:00 AM</div>
+              <div class="ct-date">Today</div>
+            </div>
+            <div class="class-divider"></div>
+            <div class="class-info">
+              <div class="cl-name">Physics — Wave Optics</div>
+              <div class="cl-teacher">Dr. Arvind Kumar</div>
+            </div>
+            <div class="class-tag live">🔴 LIVE</div>
+          </div>
+          <div class="class-item">
+            <div class="class-time">
+              <div class="ct-time">2:00 PM</div>
+              <div class="ct-date">Today</div>
+            </div>
+            <div class="class-divider"></div>
+            <div class="class-info">
+              <div class="cl-name">Chemistry — Aldehyde</div>
+              <div class="cl-teacher">Prof. Sneha Rao</div>
+            </div>
+            <div class="class-tag soon">Soon</div>
+          </div>
+          <div class="class-item">
+            <div class="class-time">
+              <div class="ct-time">5:00 PM</div>
+              <div class="ct-date">Tomorrow</div>
+            </div>
+            <div class="class-divider"></div>
+            <div class="class-info">
+              <div class="cl-name">Maths — Integration</div>
+              <div class="cl-teacher">Mr. Rakesh Gupta</div>
+            </div>
+            <div class="class-tag soon">Soon</div>
+          </div>
+          <div class="class-item">
+            <div class="class-time">
+              <div class="ct-time">10:00 AM</div>
+              <div class="ct-date">Yesterday</div>
+            </div>
+            <div class="class-divider"></div>
+            <div class="class-info">
+              <div class="cl-name">Physics — Thermodynamics</div>
+              <div class="cl-teacher">Dr. Arvind Kumar</div>
+            </div>
+            <div class="class-tag done">Recorded</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Grid -->
+    <div class="bottom-grid">
+
+      <!-- Recent Tests -->
+      <div class="sec-card">
+        <div class="sec-card-head">
+          <h3>📝 Recent Test Scores</h3>
+          <button class="view-all">All Tests →</button>
+        </div>
+        <div class="test-list">
+          <div class="test-item">
+            <div>
+              <div class="ti-exam">JEE Full Mock — Test 8</div>
+              <div class="ti-date">30 Mar 2026</div>
+            </div>
+            <div class="test-score-pill score-high">247/300</div>
+          </div>
+          <div class="test-item">
+            <div>
+              <div class="ti-exam">Chemistry Chapter Test</div>
+              <div class="ti-date">28 Mar 2026</div>
+            </div>
+            <div class="test-score-pill score-mid">68/100</div>
+          </div>
+          <div class="test-item">
+            <div>
+              <div class="ti-exam">Physics Wave Test</div>
+              <div class="ti-date">25 Mar 2026</div>
+            </div>
+            <div class="test-score-pill score-high">88/100</div>
+          </div>
+          <div class="test-item">
+            <div>
+              <div class="ti-exam">Maths — Integration DPP</div>
+              <div class="ti-date">22 Mar 2026</div>
+            </div>
+            <div class="test-score-pill score-low">52/100</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Achievements -->
+      <div class="sec-card">
+        <div class="sec-card-head">
+          <h3>🎖️ My Achievements</h3>
+          <button class="view-all">See All →</button>
+        </div>
+        <div class="badges-grid">
+          <div class="badge-item">
+            <div class="b-icon">🔥</div>
+            <div class="b-name">Streak Master</div>
+            <div class="b-date">12-Day Streak</div>
+          </div>
+          <div class="badge-item">
+            <div class="b-icon">⚡</div>
+            <div class="b-name">Speed Solver</div>
+            <div class="b-date">Top 5% in Mock</div>
+          </div>
+          <div class="badge-item">
+            <div class="b-icon">🧠</div>
+            <div class="b-name">Consistent</div>
+            <div class="b-date">30 Days Active</div>
+          </div>
+          <div class="badge-item">
+            <div class="b-icon">🏆</div>
+            <div class="b-name">Top Ranker</div>
+            <div class="b-date">AIR #34 in Mock</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="sec-card">
+        <div class="sec-card-head">
+          <h3>⚡ Quick Actions</h3>
+        </div>
+        <div class="quick-actions">
+          <button class="qa-btn">
+            <div class="qa-icon">📝</div>
+            <div class="qa-label">Take a Test</div>
+          </button>
+          <button class="qa-btn">
+            <div class="qa-icon">💬</div>
+            <div class="qa-label">Ask Doubt</div>
+          </button>
+          <button class="qa-btn">
+            <div class="qa-icon">📄</div>
+            <div class="qa-label">Download Notes</div>
+          </button>
+          <button class="qa-btn">
+            <div class="qa-icon">🏅</div>
+            <div class="qa-label">Leaderboard</div>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /content -->
+</div><!-- /main-wrap -->
+
+<script>
+  const sidebar = document.getElementById('sidebar');
+  const mainWrap = document.getElementById('mainWrap');
+  const overlay = document.getElementById('overlay');
+
+  function toggleSidebar() {
+    sidebar.classList.toggle('collapsed');
+    mainWrap.classList.toggle('collapsed');
+  }
+
+  function openSidebar() {
+    sidebar.classList.add('mob-open');
+    overlay.classList.add('show');
+  }
+
+  function closeSidebar() {
+    sidebar.classList.remove('mob-open');
+    overlay.classList.remove('show');
+  }
+
+  // Active nav item
+  document.querySelectorAll('.sb-item').forEach(item => {
+    item.addEventListener('click', function(e) {
+      if (this.href && this.href.includes('logout')) return;
+      document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+
+{% endblock %}
